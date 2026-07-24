@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart AI Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h2>🤖 Smart AI Assistant</h2>
+
+    <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </div>
+
+</nav>
+
+
+
+<div class="container" id="home">
+
+    <h1>🤖 Smart AI Assistant</h1>
+
+<p class="subtitle">
+    Intelligent assistant powered by Flask and Prompt Engineering.
+</p>
+
+<div class="hero-box">
+
+    <div class="hero-card">
+        <h3>❓ Answer Questions</h3>
+        <p>Get quick answers on AI, programming, cybersecurity, and more.</p>
+    </div>
+
+    <div class="hero-card">
+        <h3>📄 Summarize Text</h3>
+        <p>Convert long paragraphs into short and meaningful summaries.</p>
+    </div>
+
+    <div class="hero-card">
+        <h3>📖 Generate Stories</h3>
+        <p>Create simple stories based on any topic you provide.</p>
+    </div>
+
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h2>15+</h2>
+        <p>Knowledge Topics</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>3</h2>
+        <p>AI Features</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>SQLite</h2>
+        <p>Database</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>100%</h2>
+        <p>Responsive UI</p>
+    </div>
+
+</div>
+
+
+    <!-- User Input -->
+
+    <form method="POST">
+
+        <textarea
+            name="user_input"
+            placeholder="Ask a question, paste text to summarize, or enter a story topic..."></textarea>
+
+
+        <br><br>
+
+
+        <button type="submit" name="action" value="answer">
+            ❓ Answer Question
+        </button>
+
+
+        <button type="submit" name="action" value="summary">
+            📄 Summarize Text
+        </button>
+
+
+        <button type="submit" name="action" value="story">
+            📖 Generate Story
+        </button>
+
+    </form>
+
+
+
+    <!-- Clear Chat -->
+
+    <br>
+
+    <a href="/clear">
+
+        <button type="button">
+            🗑️ Clear Chat
+        </button>
+
+    </a>
+
+
+
+
+    <!-- Current Conversation -->
+
+    {% if response %}
+
+
+    <div class="chat-container">
+
+
+        <div class="user-message">
+
+            <strong>👤 You</strong>
+
+            <p>
+                {{ request.form.get('user_input') }}
+            </p>
+
+        </div>
+
+
+
+        <div class="ai-message">
+
+            <strong>🤖 AI Assistant</strong>
+
+            <p>
+                {{ response }}
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- Feedback -->
+
+    {% if not feedback_saved %}
+
+
+    <p>
+        <b>Was this response helpful?</b>
+    </p>
+
+
+    <form method="POST">
+
+
+        <input type="hidden"
+               name="previous_response"
+               value="{{ response }}">
+
+
+
+        <button type="submit" name="feedback" value="Yes">
+            👍 Yes
+        </button>
+
+
+        <button type="submit" name="feedback" value="No">
+            👎 No
+        </button>
+
+
+    </form>
+
+
+
+    {% else %}
+
+
+    <p style="color:green; font-weight:bold;">
+        ✅ Thank you! Your feedback has been recorded.
+    </p>
+
+
+    {% endif %}
+
+
+
+    {% endif %}
+
+
+
+
+
+
+    <!-- Chat History -->
+
+
+    {% if chat_history %}
+
+
+    <hr>
+
+
+    <h2>💬 Chat History</h2>
+
+
+
+    {% for chat in chat_history %}
+
+
+    <div class="chat-box">
+
+
+        <div class="user-message">
+
+            <b>👤 You:</b>
+
+            <p>
+                {{ chat.user }}
+            </p>
+
+        </div>
+
+
+
+        <div class="ai-message">
+
+            <b>🤖 AI:</b>
+
+            <p>
+                {{ chat.ai }}
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    {% endfor %}
+
+
+
+    {% endif %}
+
+
+
+</div>
+<hr>
+
+<section id="features">
+
+    <h2>✨ Features</h2>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>❓ Question Answering</h3>
+            <p>Answers questions related to AI, programming, and cyber security.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📄 Text Summarization</h3>
+            <p>Generates concise summaries from lengthy text.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📖 Story Generator</h3>
+            <p>Creates simple stories based on user-provided topics.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>💬 Chat History</h3>
+            <p>Stores conversations permanently using SQLite.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>👍 Feedback System</h3>
+            <p>Records user feedback to evaluate assistant responses.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<hr>
+
+<section id="about">
+
+    <h2>ℹ️ About</h2>
+
+    <div class="about-box">
+
+        <p>
+            <strong>Smart AI Assistant</strong> is a Flask-based web application
+            developed using Python, HTML, CSS, and SQLite.
+        </p>
+
+        <p>
+            It allows users to ask technical questions, summarize text,
+            generate stories, store chat history, and collect user feedback
+            through a simple and interactive interface.
+        </p>
+
+        <p>
+            This project demonstrates the practical use of Prompt Engineering,
+            web development, and database integration in building an intelligent
+            assistant.
+        </p>
+
+    </div>
+
+</section>
+
+<footer style="margin-top:30px; text-align:center; color:gray;">
+
+
+    <hr>
+
+
+    <p>
+        Smart AI Assistant | Prompt Engineering Major Project
+    </p>
+
+
+    <p>
+        Developed by <b>Usha Shyamala</b><br>
+        B.Tech CSE (Cyber Security)
+    </p>
+
+
+</footer>
+
+
+
+</body>
+</html>
