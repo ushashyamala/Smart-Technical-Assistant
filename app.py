@@ -1,3 +1,4 @@
+```python
 from flask import Flask, render_template, request, redirect
 import sqlite3
 
@@ -27,7 +28,6 @@ def create_database():
 create_database()
 
 
-
 # ================= LOAD CHAT HISTORY =================
 
 def load_chat_history():
@@ -44,7 +44,6 @@ def load_chat_history():
 
     conn.close()
 
-
     history = []
 
     for chat in chats:
@@ -57,9 +56,7 @@ def load_chat_history():
     return history
 
 
-
 chat_history = load_chat_history()
-
 
 
 # ================= HOME PAGE =================
@@ -71,48 +68,36 @@ def home():
     feedback_saved = False
     user_input = ""
 
-
     if request.method == "POST":
-
 
         # ---------- Feedback ----------
 
         feedback = request.form.get("feedback")
 
-
         if feedback:
-
 
             with open("feedback.txt", "a") as file:
 
                 file.write(feedback + "\n")
 
-
             feedback_saved = True
-
 
             response = request.form.get(
                 "previous_response",
                 ""
             )
 
-
-
         else:
-
 
             user_input = request.form.get(
                 "user_input",
                 ""
             ).strip()
 
-
             action = request.form.get(
                 "action",
                 ""
             )
-
-
 
             # ================= ANSWER QUESTION =================
 
@@ -334,13 +319,11 @@ def home():
 
                     response = (
                         "Sorry, I don't have information on that topic yet.\n\n"
-                        "Try asking about AI, Machine Learning, Python, Java, HTML, CSS, "
-                        "JavaScript, SQL, DBMS, Operating System, Computer Networks, "
+                        "Try asking about Artificial Intelligence, Machine Learning, Python, Java, "
+                        "HTML, CSS, JavaScript, SQL, DBMS, Operating System, Computer Networks, "
                         "Git, GitHub, Cloud Computing, Linux, IoT, Cyber Security, "
                         "Blockchain, APIs, NLP, Encryption, Firewall, Malware, or Phishing."
                     )
-
-
 
 
             # ================= SUMMARY =================
@@ -369,17 +352,18 @@ def home():
                             + important[0] + ". "
                             + important[-1] + "."
                         )
+
                     elif len(important) == 1:
                         response = (
                             "📄 Summary:\n\n"
                             + important[0] + "."
                         )
+
                     else:
                         response = (
                             "📄 Summary:\n\n"
                             + " ".join(words[:25]) + "..."
                         )
-
 
 
             # ================= STORY GENERATION =================
@@ -432,13 +416,9 @@ def home():
                     )
 
 
-
-
-
             # ================= SAVE CHAT =================
 
             if response:
-
 
                 chat_history.append({
 
@@ -448,15 +428,11 @@ def home():
 
                 })
 
-
-
                 conn = sqlite3.connect(
                     "chat_history.db"
                 )
 
-
                 cursor = conn.cursor()
-
 
                 cursor.execute(
 
@@ -473,13 +449,9 @@ def home():
 
                 )
 
-
                 conn.commit()
 
                 conn.close()
-
-
-
 
 
     return render_template(
@@ -495,43 +467,29 @@ def home():
     )
 
 
-
-
-
 # ================= CLEAR CHAT =================
 
 @app.route('/clear')
 
 def clear_chat():
 
-
     chat_history.clear()
-
-
 
     conn = sqlite3.connect(
         "chat_history.db"
     )
 
-
     cursor = conn.cursor()
-
 
     cursor.execute(
         "DELETE FROM chats"
     )
 
-
     conn.commit()
 
     conn.close()
 
-
-
     return redirect('/')
-
-
-
 
 
 # ================= RUN APP =================
@@ -539,3 +497,4 @@ def clear_chat():
 if __name__ == "__main__":
 
     app.run(debug=True)
+```
