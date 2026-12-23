@@ -1,19 +1,19 @@
-# 🤖 Smart AI Assistant
+# Smart Technical Assistant
 
 ## Overview
 
-Smart AI Assistant is a web-based application developed using Python and Flask. It allows users to ask technical questions, summarize text, generate stories, store chat history using SQLite, and provide feedback through a simple and interactive interface.
+Smart Technical Assistant is a web-based application developed using Python and Flask. It allows users to ask technical questions, summarize text, generate topic-based stories, store chat history using SQLite, and provide feedback through a simple and interactive interface.
 
 ---
 
 ## Features
 
-- ❓ Answer technical questions
-- 📄 Summarize text
-- 📖 Generate stories
-- 💬 Store chat history using SQLite
-- 👍 Collect user feedback
-- 🗑️ Clear chat history
+- Answer technical questions using keyword-based matching
+- Summarize user-provided text using extractive summarization
+- Generate topic-based stories using predefined content and templates
+- Store chat history using SQLite
+- Collect user feedback
+- Clear chat history
 
 ---
 
@@ -29,8 +29,8 @@ Smart AI Assistant is a web-based application developed using Python and Flask. 
 
 ## Project Structure
 
-```
-Smart-AI-Assistant/
+```text
+Smart-Technical-Assistant/
 │
 ├── app.py
 ├── chat_history.db
@@ -50,13 +50,13 @@ Smart-AI-Assistant/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/ushashyamala/Smart-AI-Assistant.git
+git clone https://github.com/ushashyamala/Smart-Technical-Assistant.git
 ```
 
 2. Navigate to the project folder:
 
 ```bash
-cd Smart-AI-Assistant
+cd Smart-Technical-Assistant
 ```
 
 3. Install Flask:
@@ -73,7 +73,7 @@ python app.py
 
 5. Open your browser and visit:
 
-```
+```text
 http://127.0.0.1:5000
 ```
 
@@ -81,14 +81,17 @@ http://127.0.0.1:5000
 
 ## Project Functions
 
-### ❓ Question Answering
-Answers questions related to AI, programming, cybersecurity, databases, and other technical topics.
+### Question Answering
 
-### 📄 Text Summarization
-Generates a concise summary of the user-provided text.
+Provides predefined answers to technical questions using keyword-based matching across programming, cybersecurity, databases, and other technical topics.
 
-### 📖 Story Generation
-Creates simple stories based on topics provided by the user.
+### Text Summarization
+
+Extracts selected sentences from user-provided text to generate a concise summary.
+
+### Story Generation
+
+Generates simple topic-based stories using predefined content and templates.
 
 ---
 
@@ -98,7 +101,7 @@ Creates simple stories based on topics provided by the user.
 - Voice-based interaction
 - User authentication
 - Improved text summarization
-- Additional knowledge base
+- Expanded technical knowledge base
 
 ---
 
